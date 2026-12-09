@@ -1,5 +1,6 @@
 
 require("dotenv").config();
+const cors = require("cors");
 
 const connectDB = require("./config/db");
 const express = require("express");
@@ -9,6 +10,7 @@ const weatherRoutes = require("./routes/weatherRoutes");
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 // Home route
 app.get("/", (req, res) => {
