@@ -19,7 +19,7 @@ app.get("/", (req, res) => {
 app.use("/favorites", favoriteRoutes);
 app.use("/weather", weatherRoutes);
 
-const PORT = 5002;
+const PORT = process.env.PORT || 5002;
 
 connectDB().then(() => {
     app.listen(PORT, () => {
