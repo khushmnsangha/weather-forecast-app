@@ -1,0 +1,28 @@
+
+require("dotenv").config();
+
+const connectDB = require("./config/db");
+const express = require("express");
+const favoriteRoutes = require("./routes/favoriteRoutes");
+const weatherRoutes = require("./routes/weatherRoutes");
+
+const app = express();
+
+app.use(express.json());
+
+// Home route
+app.get("/", (req, res) => {
+    res.send("Hello! My Express server is working.");
+});
+
+// Connect favourite city routes
+app.use("/favorites", favoriteRoutes);
+app.use("/weather", weatherRoutes);
+
+const PORT = 5002;
+
+connectDB().then(() => {
+    app.listen(PORT, () => {
+        console.log(`Express server running on port ${PORT}`);
+    });
+});

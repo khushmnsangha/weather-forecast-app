@@ -1,0 +1,137 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #101c3c, #263e70, #456b91);
+  color: white;
+}
+
+.app {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 55px 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #d0ddf2;
+  margin-bottom: 35px;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.search-box input {
+  width: 65%;
+  max-width: 450px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  background: #63c7f5;
+  color: #102344;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #8bd9ff;
+}
+
+.weather-card {
+  padding: 30px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.weather-card h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.temperature {
+  font-size: 65px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.weather-card > p {
+  margin: 10px 0;
+  color: #e0eaff;
+}
+
+.weather-card h3 {
+  margin: 35px 0 20px;
+}
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.forecast-day {
+  background: rgba(255, 255, 255, 0.13);
+  padding: 18px 10px;
+  border-radius: 15px;
+}
+
+.forecast-day p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.error {
+  color: #ffb6b6;
+  margin: 15px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 35px 0;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .temperature {
+    font-size: 50px;
+  }
+}
